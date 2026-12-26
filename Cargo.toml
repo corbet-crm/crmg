@@ -1,0 +1,30 @@
+[package]
+name = "crmg"
+version = "0.1.0"
+edition = "2024"
+description = "People from outside: vCard files and any CardDAV server, as JSContact cards. Reads only"
+license = "LGPL-3.0-only WITH LGPL-3.0-linking-exception"
+repository = "https://git.corbet.ch/corbet-crm/crmg"
+readme = "README.md"
+publish = false
+
+[dependencies]
+# vCard to JSContact (RFC 9555), the converter vstorage and Stalwart use
+calcard = { version = "0.3", features = ["jmap"] }
+serde_json = "1"
+# CardDAV: the protocol library under calg's vstorage
+libdav = "0.12"
+http = "1"
+http-body-util = "0.1"
+hyper = { version = "1", default-features = false }
+hyper-util = { version = "0.1", features = ["client", "client-legacy", "http1", "tokio"] }
+hyper-rustls = { version = "0.27", default-features = false, features = ["http1", "ring", "webpki-roots", "webpki-tokio", "tls12"] }
+tower-service = "0.3"
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+tokio = { version = "1", features = ["rt", "net", "time"] }
+base64 = "0.23"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[workspace]
